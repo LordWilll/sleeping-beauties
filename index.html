@@ -45,6 +45,7 @@ nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-fi
 nav .wrap{display:flex;gap:4px 26px;flex-wrap:wrap;padding:12px max(5vw,16px);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+nav a[aria-current=true]{color:var(--red);border-color:var(--red)}
 .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px double var(--ink)}
 .fig1{padding:10px 12px 0 0}
@@ -148,7 +149,11 @@ footer{font-size:13px;color:var(--mute)}
 @media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav .wrap{flex-wrap:nowrap;white-space:nowrap;gap:20px;font-size:12px;overflow-x:auto;scrollbar-width:none}nav a{flex:none}.fig1 b{font-size:28px}table.t{font-size:13px}.hide-s{display:none}}
 /* how to read */
-.guide p{max-width:62ch}
+.guide p{max-width:68ch}
+.onecol{max-width:760px}
+.onecol h3{margin-top:26px}
+.onecol ul{max-width:68ch;padding-left:22px;margin:0 0 12px}
+.exhead{margin:56px 0 6px;padding-top:28px;border-top:1px solid var(--rule)}
 .weights{border-collapse:collapse;font-size:15px;margin:4px 0 14px}
 .weights td{padding:5px 18px 5px 0;border-bottom:1px solid var(--rule)}
 .weights td:first-child{font:500 14px var(--mono);color:var(--ink);white-space:nowrap}
@@ -160,7 +165,7 @@ footer{font-size:13px;color:var(--mute)}
 .fit{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;margin-bottom:8px}
 .fit.good{color:var(--ink)}.fit.part{color:var(--slate)}.fit.poor{color:var(--red)}
 /* Embedded in another page (WordPress iframe): the host page scrolls, so no inner scrollbar and no sticky nav */
-html.embed,html.embed body{overflow:hidden}html.embed nav{position:static}
+html.embed,html.embed body{overflow:hidden}html.embed nav{position:relative;will-change:transform}
 </style>
 </head>
 <body>
@@ -192,8 +197,7 @@ html.embed,html.embed body{overflow:hidden}html.embed nav{position:static}
 <h2>How to read this page</h2>
 <p class="mute">This page measures how often courts cited a case, year by year. It does not measure what a case means, whether it was right, or how important it is. Read this first if statistics are not your daily work.</p>
 <p class="small" style="border-left:3px solid var(--red);padding:2px 0 2px 12px"><b>Not legal research or legal advice.</b> A case’s place here says nothing about whether it is still good law. Before relying on any case, read it and check its current treatment in a citator.</p>
-<div class="cols">
-<div>
+<div class="onecol">
 <h3>“Asleep” and “awake” are figures of speech</h3>
 <p>A Supreme Court decision does not stop being law when nobody cites it, and it does not gain force when courts start citing it again. The words come from the scientists who designed the measure. They used them for research papers that went unread for years and were then rediscovered.</p>
 <p>Here the words describe one thing only: how often appellate courts cited a case in each year.</p>
@@ -217,8 +221,6 @@ html.embed,html.embed body{overflow:hidden}html.embed nav{position:static}
 <li><b>Hatched bars:</b> citations from a single court that were left out of the score.</li>
 </ul>
 <p>Hover over any year to see its exact counts.</p>
-</div>
-<div>
 <h3>What the score, B, adds up, and how it weighs each year</h3>
 <p>The page’s score is called B. For every year from the decision to the peak, B measures how far the case’s curve sits below the dashed line. It then divides that gap by the number of citations in that year, counting a year with no citations as one. The division is the weighting:</p>
 <table class="weights"><tbody>
@@ -246,8 +248,7 @@ html.embed,html.embed body{overflow:hidden}html.embed nav{position:static}
 </ul>
 <p>Cases that fail either check are still on the page, with a label saying why.</p>
 </div>
-</div>
-<h3 style="margin-top:22px">Nine cases, from a good fit to a poor one</h3>
+<h3 class="exhead">Nine cases, from a good fit to a poor one</h3>
 <p class="mute">The curves are drawn from the data. Click a name to open the case in the lookup below.</p>
 <div class="exs" id="readExamples"><p class="loading">Loading…</p></div>
 </div></section>
@@ -373,12 +374,14 @@ let EMBED = false;
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 function goTo(el) {
   if (!el) return;
-  if (EMBED) parent.postMessage({wnaScroll: Math.round(el.getBoundingClientRect().top + scrollY)}, '*');
+  if (EMBED) parent.postMessage({wnaScroll: Math.round(el.getBoundingClientRect().top + scrollY - document.querySelector('nav').offsetHeight - 8)}, '*');
   else el.scrollIntoView({behavior: smooth()});
 }
 if (window.parent !== window) {
   addEventListener('message', e => {
-    if (e.source !== parent || !e.data || !e.data.wnaHost || EMBED) return;
+    if (e.source !== parent || !e.data) return;
+    if (typeof e.data.wnaView === 'number' && EMBED) { navAt(e.data.wnaView); return; }
+    if (!e.data.wnaHost || EMBED) return;
     EMBED = true;
     document.documentElement.classList.add('embed');
     let last = 0;
@@ -399,6 +402,24 @@ if (window.parent !== window) {
     if (EMBED && a) { e.preventDefault(); goTo(document.getElementById(a.getAttribute('href').slice(1))); }
   });
 }
+// The section menu: kept in view (sticky when standalone; moved by the host's wnaView when embedded),
+// with the section being read marked as current.
+const NAV = document.querySelector('nav'), NAVL = [...NAV.querySelectorAll('a[href^="#"]')];
+function navAt(view) {
+  if (EMBED) {
+    const max = document.documentElement.scrollHeight - NAV.offsetHeight;
+    NAV.style.transform = `translateY(${Math.max(0, Math.min(view, max))}px)`;
+  }
+  const line = view + NAV.offsetHeight + 40;
+  let cur = null;
+  for (const a of NAVL) { const sec = document.getElementById(a.getAttribute('href').slice(1)); if (sec && sec.offsetTop <= line) cur = a; }
+  if (cur && cur.getAttribute('aria-current') !== 'true') {
+    // on a phone the menu scrolls sideways: bring the current link into view
+    const w = cur.parentElement; if (w.scrollWidth > w.clientWidth) w.scrollLeft = cur.offsetLeft - 16;
+  }
+  for (const a of NAVL) a.setAttribute('aria-current', a === cur ? 'true' : 'false');
+}
+addEventListener('scroll', () => { if (!EMBED) navAt(scrollY); }, {passive: true});
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-US');
 const ORD = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh'];
@@ -655,7 +676,7 @@ $('#xPick').addEventListener('change', e => { if (e.target.value) renderCase(e.t
 addEventListener('hashchange', () => { const id = fromHash(); if (id && id !== cur) renderCase(id, false); });
 
 Promise.all([fetch('data/summary.json').then(r => r.json()), fetch('data/cases.json').then(r => r.json())])
-  .then(([s, c]) => { S = s; C = c; F = Object.fromEntries(Object.entries(s.factor).map(([y, f]) => [+y, f])); renderStatic(); renderCase(fromHash() || S.top[0], false); })
+  .then(([s, c]) => { S = s; C = c; F = Object.fromEntries(Object.entries(s.factor).map(([y, f]) => [+y, f])); renderStatic(); renderCase(fromHash() || S.top[0], false); navAt(EMBED ? 0 : scrollY); })
   .catch(err => { $('#essayList').innerHTML = `<p class="loading">The data could not be loaded: ${esc(err.message)}</p>`; });
 }
 </script>

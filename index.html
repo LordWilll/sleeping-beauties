@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeping Beauties of American Precedent</title>
+<meta name="description" content="Which Supreme Court decisions lay almost unread for decades, then suddenly drew heavy citation? A citation-science measure applied to 5.6 million appellate citations from CourtListener.">
+<link rel="canonical" href="https://lordwilll.github.io/sleeping-beauties/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sleeping Beauties of American Precedent">
+<meta property="og:description" content="Which Supreme Court decisions lay almost unread for decades, then suddenly drew heavy citation? A citation-science measure applied to 5.6 million appellate citations from CourtListener.">
+<meta property="og:url" content="https://lordwilll.github.io/sleeping-beauties/">
+<meta property="og:image" content="https://lordwilll.github.io/sleeping-beauties/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Citations per year to Rooker v. Fidelity Trust Co., 1924 to 2025: decades near zero, then a steep rise after 1983.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* House style of William Neely's site (as in "Who Actually Agreed?"): black, carmine and warm grays on white.
+   PICTURE each case's citations per year: gray bars as counted, a black line corrected for growth, a carmine rule at the awakening
+   TYPE Libre Baskerville for titles and case names, Source Sans 3 for text, IBM Plex Mono for citations and counts
+   LAYOUT essay of the top ten, small multiples of the top 25, an explorer for any case, the full table, checks and method */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--soft:#2b2b2b;--mute:#4a4a4a;--faint:#8a8a87;--rule:#e3e2de;--wash:#f4f3f0;--slate:#5c5c59;--slate2:#c4c3bf;--slate3:#dddcd8;--red:#960018;--redk:#6e0012;--redw:#f8e6e9;
+  --serif:"Libre Baskerville",Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0 0 12px;text-wrap:balance;max-width:17em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.2;margin:0 0 10px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px;line-height:1.3}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--redk)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:1px solid var(--rule)}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);border-top:4px solid var(--red)}
+nav .wrap{display:flex;gap:4px 26px;flex-wrap:wrap;padding:12px max(5vw,16px);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{color:var(--red);border-color:var(--red);outline:none}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px double var(--ink)}
+.fig1{padding:10px 12px 0 0}
+.fig1 b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--serif);color:var(--ink)}
+.fig1 b.red{color:var(--red)}
+.fig1 span{font-size:13px;color:var(--mute);display:block;margin-top:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px}
+.k-bar{background:var(--slate2)}.k-line{height:3px!important;vertical-align:3px!important;background:var(--ink)}
+.k-aw{width:3px!important;background:var(--red)}.k-ref{height:0!important;border-top:2px dashed var(--faint);vertical-align:4px!important}
+.k-cut{background:repeating-linear-gradient(135deg,var(--slate3) 0 3px,transparent 3px 6px);outline:1px solid var(--slate2);outline-offset:-1px}
+/* charts */
+svg.curve{display:block;width:100%;height:auto;overflow:visible;font-family:var(--sans)}
+svg.curve .ax{stroke:var(--ink);stroke-width:1}
+svg.curve .grid{stroke:var(--rule);stroke-width:1}
+svg.curve text{fill:var(--mute);font-size:12px}
+svg.curve .bar{fill:var(--slate2)}
+svg.curve .bar.cut{fill:url(#hatch)}
+svg.curve .adj{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+svg.curve .ref{stroke:var(--faint);stroke-width:1.5;stroke-dasharray:5 4}
+svg.curve .aw{stroke:var(--red);stroke-width:2}
+svg.curve text.awl{fill:var(--red);font-weight:700}
+svg.curve .pk{fill:var(--ink)}
+svg.curve .hov{fill:transparent}
+svg.curve .hov:hover{fill:rgba(150,0,24,.08)}
+/* essay */
+.essay{display:grid;gap:0}
+.entry{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 40px;padding:30px 0;border-top:1px solid var(--rule)}
+.entry:first-child{border-top:3px double var(--ink)}
+.entry .rk{font:500 13px var(--mono);color:var(--red);letter-spacing:.08em}
+.entry h3 a{color:var(--ink);text-decoration:none}.entry h3 a:hover{color:var(--red)}
+.cite{font:13px var(--mono);color:var(--faint)}
+.stats{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin:8px 0 6px}
+.stats b{font:500 14px var(--mono);color:var(--ink)}
+.interp{border-left:3px solid var(--red);padding:2px 0 2px 14px;margin:12px 0}
+.interp .tag,.tag{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);border:1px solid currentColor;padding:2px 7px;margin-bottom:8px}
+.interp p{font:15px/1.6 var(--serif);color:var(--soft)}
+.interp p.ev{font:14px/1.5 var(--sans);color:var(--mute)}
+.interp ol.src{font-size:13px;line-height:1.45;color:var(--mute);margin:4px 0 0;padding-left:22px}
+.interp ol.src li{margin:3px 0}
+.aw-list{font-size:14px;margin:8px 0 0;padding:0;list-style:none}
+.aw-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--rule)}
+.aw-list .num{font:13px var(--mono);color:var(--ink);text-align:right;white-space:nowrap}
+.aw-list i{font-family:var(--serif)}
+/* small multiples */
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0;border-top:3px double var(--ink)}
+.mini{all:unset;box-sizing:border-box;display:block;padding:12px 14px 14px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.mini:hover .nm,.mini:focus-visible .nm{color:var(--red)}
+.mini:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.mini .nm{font:700 14px/1.3 var(--serif);color:var(--ink);display:block;min-height:2.6em}
+.mini .meta{font:12px var(--mono);color:var(--mute);display:block;margin-top:4px}
+.mini .r{font:500 12px var(--mono);color:var(--red)}
+.mini.flag .nm{color:var(--mute)}
+/* controls */
+.picker{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0 14px}
+.picker label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+input[type=search],select{font:16px var(--sans);padding:9px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=search]{width:min(100%,340px)}
+input[type=search]:hover,select:hover{border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px}
+.seg button{font:600 13px var(--sans);letter-spacing:.06em;min-height:40px;padding:6px 14px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{font:600 13px var(--sans);letter-spacing:.06em;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px}
+.chip:hover{border-color:var(--ink)}
+.hits{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:-4px 0 16px}
+.hits:empty{display:none}
+.hit{font:14px var(--sans);min-height:40px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:2px;text-align:left}
+.hit:hover{border-color:var(--ink)}.hit i{font-family:var(--serif)}.hit span{font:12px var(--mono);color:var(--faint);margin-left:6px}
+#xPick{width:min(100%,360px)}
+.picker label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-size:14px;font-weight:400;letter-spacing:0;text-transform:none}
+input[type=checkbox]{accent-color:var(--red)}
+.explore{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+.casehead{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.casehead h3{font-size:24px;margin:0}
+.badge{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;white-space:nowrap;color:var(--mute)}
+.badge.red{color:var(--red)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:6px 0 12px;border-top:3px double var(--ink);padding-top:12px}
+.kv b{font:700 24px/1.1 var(--serif);color:var(--ink);display:block}
+.kv span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th{font-weight:700;text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.t td{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.t td.r{font-family:var(--mono);font-size:13px}
+.t td.r,.t th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tbody tr[data-id]{cursor:pointer}
+.t tbody tr[data-id]:hover td{background:var(--wash)}
+.t .nm{font-family:var(--serif);font-size:15px}
+.t tr.flag .nm{color:var(--mute)}
+.sortable th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;min-height:28px;letter-spacing:inherit;text-transform:inherit}
+.sortable th button::after{content:"";display:inline-block;width:1em;color:var(--red)}
+.sortable th[aria-sort=ascending] button::after{content:" ▲"}
+.sortable th[aria-sort=descending] button::after{content:" ▼"}
+.morebtn{margin-top:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.formula{font:15px/1.7 var(--mono);color:var(--ink);background:var(--wash);padding:12px 14px;margin:0 0 12px;overflow-x:auto}
+.ok{color:var(--ink)}.weak{color:var(--red)}
+footer{font-size:13px;color:var(--mute)}
+.loading{color:var(--mute);font-size:14px}
+@media(max-width:900px){.entry,.explore,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{flex-wrap:nowrap;white-space:nowrap;gap:20px;font-size:12px;overflow-x:auto;scrollbar-width:none}nav a{flex:none}.fig1 b{font-size:28px}table.t{font-size:13px}.hide-s{display:none}}
+/* how to read */
+.guide p{max-width:62ch}
+.weights{border-collapse:collapse;font-size:15px;margin:4px 0 14px}
+.weights td{padding:5px 18px 5px 0;border-bottom:1px solid var(--rule)}
+.weights td:first-child{font:500 14px var(--mono);color:var(--ink);white-space:nowrap}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 36px;border-top:3px double var(--ink);margin-top:18px}
+.ex{padding:20px 0 22px;border-bottom:1px solid var(--rule)}
+.ex h3{font-size:18px}
+.ex h3 a{color:var(--ink);text-decoration:none}.ex h3 a:hover{color:var(--red)}
+.ex p{font-size:15px;line-height:1.55}
+.fit{display:inline-block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid currentColor;margin-bottom:8px}
+.fit.good{color:var(--ink)}.fit.part{color:var(--slate)}.fit.poor{color:var(--red)}
+/* Embedded in another page (WordPress iframe): the host page scrolls, so no inner scrollbar and no sticky nav */
+html.embed,html.embed body{overflow:hidden}html.embed nav{position:static}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#reading">How to read this</a><a href="#essay">Why they woke</a><a href="#top25">Top 25</a><a href="#explore">Any case</a><a href="#all-cases">All cases</a><a href="#checks">Checks</a><a href="#method">Method</a>
+</div></nav>
+
+<header class="band"><div class="wrap">
+<div class="top">
+<div>
+<h1>Sleeping Beauties of American Precedent</h1>
+<p class="mute">Some Supreme Court decisions lie almost unread for decades, then courts suddenly start citing them. A measure from citation science, the “beauty coefficient” of Ke et al. (2015), finds them in CourtListener’s citation graph. For the ten deepest sleepers, a note says what probably woke each one.</p>
+</div>
+<div class="figs" aria-label="Key figures">
+<div class="fig1"><b id="fScored">–</b><span id="fScoredL">Supreme Court cases that slept, ranked</span></div>
+<div class="fig1"><b id="fCites">–</b><span>appellate citations read, to 2025</span></div>
+<div class="fig1"><b id="fSleep" class="red">–</b><span id="fSleepL">longest sleep in the top 25</span></div>
+</div>
+</div>
+<div class="key" aria-label="How to read the charts">
+<span><i class="k-bar"></i>citations per year, as counted (appellate courts)</span>
+<span><i class="k-line"></i>corrected for the growth in citations overall</span>
+<span><i class="k-ref"></i>reference line, decision to peak</span>
+<span><i class="k-aw"></i>awakening year</span>
+</div>
+</div></header>
+
+<section class="band rule guide" id="reading"><div class="wrap">
+<h2>How to read this page</h2>
+<p class="mute">This page measures how often courts cited a case, year by year. It does not measure what a case means, whether it was right, or how important it is. Read this first if statistics are not your daily work.</p>
+<p class="small" style="border-left:3px solid var(--red);padding:2px 0 2px 12px"><b>Not legal research or legal advice.</b> A case’s place here says nothing about whether it is still good law. Before relying on any case, read it and check its current treatment in a citator.</p>
+<div class="cols">
+<div>
+<h3>“Asleep” and “awake” are figures of speech</h3>
+<p>A Supreme Court decision does not stop being law when nobody cites it, and it does not gain force when courts start citing it again. The words come from the scientists who designed the measure. They used them for research papers that went unread for years and were then rediscovered.</p>
+<p>Here the words describe one thing only: how often appellate courts cited a case in each year.</p>
+<ul>
+<li><b>Asleep</b> means courts cited the case rarely, compared with how often they cited it later.</li>
+<li><b>Woke</b> (the awakening year) marks the start of the climb toward the case’s busiest year.</li>
+<li><b>Peak</b> is that busiest year.</li>
+</ul>
+<p>The words do not say:</p>
+<ul>
+<li>why courts cited the case;</li>
+<li>whether they followed it, distinguished it or repudiated it;</li>
+<li>whether lawyers and historians knew the case well all along.</li>
+</ul>
+<h3>Reading one chart</h3>
+<ul>
+<li><b>Gray bars:</b> each bar is one year, showing how many appellate opinions cited the case that year.</li>
+<li><b>Black line:</b> the same counts, adjusted for how much more courts write now than in the past (see “The growth correction”).</li>
+<li><b>Dashed line:</b> runs straight from the decision year to the peak year, which is marked with a dot.</li>
+<li><b>Red line:</b> the awakening year. It is the year the curve sits farthest below the dashed line, just before the climb.</li>
+<li><b>Hatched bars:</b> citations from a single court that were left out of the score.</li>
+</ul>
+<p>Hover over any year to see its exact counts.</p>
+</div>
+<div>
+<h3>What the score, B, adds up, and how it weighs each year</h3>
+<p>The page’s score is called B. For every year from the decision to the peak, B measures how far the case’s curve sits below the dashed line. It then divides that gap by the number of citations in that year, counting a year with no citations as one. The division is the weighting:</p>
+<table class="weights"><tbody>
+<tr><td>0 or 1 citations</td><td>the year counts its whole gap</td></tr>
+<tr><td>10 citations</td><td>the year counts one tenth of its gap</td></tr>
+<tr><td>100 citations</td><td>the year counts one hundredth</td></tr>
+</tbody></table>
+<p>Silent years therefore count most, and every additional silent year adds to the score. A long, nearly silent stretch followed by a steep rise scores highest, and that is the “sleeping beauty”. Busy years count for little, whether they sit above the line or below it.</p>
+<p>This weighting is why B finds long silences so well. It is also why B is less good at telling what a silence meant. The examples below show where it fits the image and where it strains.</p>
+<h3>The growth correction</h3>
+<p>Courts write many times more opinions today than in 1850. A single citation in 1850 was a larger share of the courts’ attention than a single citation today. The black line divides each year by all appellate citations to Supreme Court cases in that year, then rescales the curve back to the case’s own total. Without this correction, almost every old case would look as if it woke up in the twentieth century.</p>
+<h3>A rough guide to B</h3>
+<ul>
+<li><b>Above 200:</b> a long, deep silence and a steep climb. These are the top 25.</li>
+<li><b>50 to 200:</b> a clear pattern, but shorter, shallower or with a lower peak.</li>
+<li><b>Below 50:</b> often a few quiet years, or noise.</li>
+<li><b>0 or below:</b> the case was cited most soon after it was decided.</li>
+</ul>
+<p>B does not measure importance. <i>Brown v. Board of Education</i> scores about zero, because courts cited it heavily from the start.</p>
+<h3>Before a case is ranked</h3>
+<p>A case must pass two checks:</p>
+<ul>
+<li>before its awakening, it averaged no more than 30% of its peak;</li>
+<li>its peak does not come mostly from one court.</li>
+</ul>
+<p>Cases that fail either check are still on the page, with a label saying why.</p>
+</div>
+</div>
+<h3 style="margin-top:22px">Nine cases, from a good fit to a poor one</h3>
+<p class="mute">The curves are drawn from the data. Click a name to open the case in the lookup below.</p>
+<div class="exs" id="readExamples"><p class="loading">Loading…</p></div>
+</div></section>
+
+<section class="band rule" id="essay"><div class="wrap">
+<h2>The ten deepest sleepers, and what probably woke them</h2>
+<p class="mute">Ranked by the beauty coefficient on growth-corrected citations. Each note is the author’s reading of the cases that cited it around the awakening. The co-citation counts under each note are data: the number of later appellate cases citing both the sleeper and the candidate trigger.</p>
+<div class="essay" id="essayList"><p class="loading">Loading the curves…</p></div>
+<div class="interp" style="margin-top:26px"><span class="tag">Beyond the top ten · author’s interpretation</span><p><b>The patent-eligibility trilogy.</b> Three decisions on what counts as a patentable invention woke together in the mid-2000s: <a href="#c-1972-009" data-open="1972-009"><i>Gottschalk v. Benson</i></a> (1972, #36), <a href="#c-1977-132" data-open="1977-132"><i>Parker v. Flook</i></a> (1978, #43) and <a href="#c-1980-047" data-open="1980-047"><i>Diamond v. Diehr</i></a> (1981, #48). Nine in ten of their citations since 2006 come from the Federal Circuit, the national patent appeals court. Open any of them for the note.</p></div>
+</div></section>
+
+<section class="band rule" id="top25"><div class="wrap">
+<h2>The top 25 sleep-and-awakening curves</h2>
+<p class="mute">Each card shows citations per year from decision to 2025, with the awakening year in carmine. Switch to the raw ranking to see how much the growth correction matters. Raw counts put the Court’s earliest decisions near the top, such as <i>United States v. Perez</i> (1824), <i>Marbury v. Madison</i> (1803) and <i>Calder v. Bull</i> (1798). They look asleep only because courts cited little of anything before 1900. Click a card to open it below.</p>
+<div class="picker">
+<span class="seg" role="group" aria-label="Ranking">
+<button type="button" data-mode="adj" aria-pressed="true">Corrected ranking</button><button type="button" data-mode="raw" aria-pressed="false">Raw ranking</button>
+</span>
+</div>
+<div class="minis" id="minis"></div>
+</div></section>
+
+<section class="band rule" id="explore"><div class="wrap">
+<h2>Look up any case</h2>
+<p class="mute">All <span id="xTotal">–</span> Supreme Court cases that pass the filters on either curve: decided by 2005, at least 50 citations from appellate courts, and at least 10 in the peak year of the curve being scored. <b>The drop-down lists only the <span id="xDrop">–</span> ranked cases (they slept) with a corrected B above 50</b>, grouped as B over 200, 100 to 200 and 50 to 100. The search box finds any of the <span id="xTotal2">–</span> cases by name, cite or year.</p>
+<div class="picker" role="search">
+<label for="q">Search</label>
+<input id="q" type="search" placeholder="Name, cite or year (all cases)" autocomplete="off" aria-describedby="qHitsNote">
+<label for="xPick" class="vh">Cases with B above 50</label>
+<select id="xPick"><option value="">Cases with B above 50…</option></select>
+<span class="seg" role="group" aria-label="Which curve sets the awakening">
+<button type="button" data-xmode="adj" aria-pressed="true">Corrected</button><button type="button" data-xmode="raw" aria-pressed="false">Raw</button>
+</span>
+</div>
+<div class="hits" id="qHits" aria-live="polite"></div>
+<div class="explore">
+<div>
+<div class="casehead"><h3 id="xName">–</h3><span class="cite" id="xCite"></span><span id="xBadge"></span></div>
+<div id="xChart"></div>
+<p class="small mute" id="xNote"></p>
+</div>
+<aside>
+<div class="kv" id="xKv"></div>
+<div id="xInterp"></div>
+</aside>
+</div>
+</div></section>
+
+<section class="band rule" id="all-cases"><div class="wrap">
+<h2>Every case scored</h2>
+<p class="mute">Click a heading to sort and a row to open its curve. B is the beauty coefficient; “woke” is the awakening year; “slept” counts years from decision to awakening. Cases that never really slept, flagged cases, and cases that pass the filters only on the other curve are hidden by default; the method explains why.</p>
+<div class="picker">
+<label for="aq">Filter</label>
+<input id="aq" type="search" placeholder="Name, cite or year" autocomplete="off">
+<label for="acoh">Era</label>
+<select id="acoh"><option value="">All eras</option><option>before 1900</option><option>1900-1949</option><option>1950-2005</option></select>
+<label for="arank">Ranking</label>
+<select id="arank"><option value="adj">Corrected</option><option value="raw">Raw</option></select>
+<label><input type="checkbox" id="aflag"> show flagged and unranked</label>
+</div>
+<p class="small mute" id="aCount" aria-live="polite"></p>
+<div class="scroll"><table class="t sortable" id="at"><thead><tr>
+<th class="r"><button type="button" data-k="rank">#</button></th>
+<th><button type="button" data-k="name">Case</button></th>
+<th class="r"><button type="button" data-k="year">Decided</button></th>
+<th class="r"><button type="button" data-k="B">B</button></th>
+<th class="r"><button type="button" data-k="aw">Woke</button></th>
+<th class="r"><button type="button" data-k="sleep">Slept</button></th>
+<th class="r hide-s"><button type="button" data-k="peak">Peak</button></th>
+<th class="r hide-s"><button type="button" data-k="total">Citations</button></th>
+<th class="r hide-s"><button type="button" data-k="rankCohort">Era rank</button></th>
+</tr></thead><tbody></tbody></table></div>
+<button class="chip morebtn" id="aMore" type="button"></button>
+</div></section>
+
+<section class="band rule" id="checks"><div class="wrap">
+<h2>How robust is the ranking?</h2>
+<div class="cols">
+<div>
+<p>Each row reruns the whole ranking with one choice changed and compares it with the main run. It shows how many of the main top 25 (and top 10) stay in the top 25 (and top 10), and the rank correlation of B across the cases both runs score.</p>
+<div class="scroll"><table class="t" id="sens"><thead><tr><th>Variant</th><th class="r">Cases</th><th class="r">Top 25 kept</th><th class="r">Top 10 kept</th><th class="r">Rank corr.</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" style="margin-top:10px">The thresholds, the end year and the age floor barely move the top of the list. The growth correction, the choice of citing courts and smoothing move it a lot: they change what counts as a sleep. That is why the raw ranking is shown beside the corrected one.</p>
+</div>
+<div>
+<h3>Why only appellate courts cite here</h3>
+<p>Citations to Supreme Court cases, by the year of the citing case. District-court opinions flood into CourtListener from 2019, a coverage change, not a legal one. Appellate coverage stays steady. Counting district courts would wake hundreds of procedural cases in 2020 at once. The 2026 data stops at September, so every curve ends in 2025.</p>
+<div id="covChart"></div>
+<div class="key"><span><i class="k-line"></i>from appellate courts (used)</span><span><i class="k-line" style="background:var(--red)"></i>from district courts (left out)</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band rule" id="method"><div class="wrap">
+<h2>How the curves were measured, and where the measure stops</h2>
+<div class="cols">
+<div>
+<p><b>The beauty coefficient.</b> For a case decided in year 0, let c<sub>t</sub> be its citations in year t and t<sub>m</sub> the year of its peak. Draw a straight line from the first year to the peak. B adds up, year by year, how far the curve falls below that line, with each year’s gap divided by that year’s citations (at least one). A long, deep sleep followed by a sharp rise scores high. Steady growth scores zero, and a case that peaks early scores zero or less. The awakening is the year farthest below the line. (Ke et al. measure the distance either side of the line; here only years below it count, so a burst of citations in a case’s first years is not mistaken for its awakening.) From Ke, Ferrara, Radicchi and Flammini, <i>PNAS</i> 112:7426 (2015):</p>
+<p class="formula">l<sub>t</sub> = (c<sub>t<sub>m</sub></sub> − c<sub>0</sub>) / t<sub>m</sub> · t + c<sub>0</sub><br>B = Σ<sub>t=0…t<sub>m</sub></sub> (l<sub>t</sub> − c<sub>t</sub>) / max(1, c<sub>t</sub>)<br>t<sub>a</sub> = argmax<sub>t≤t<sub>m</sub></sub> ((c<sub>t<sub>m</sub></sub> − c<sub>0</sub>)t − t<sub>m</sub>c<sub>t</sub> + t<sub>m</sub>c<sub>0</sub>) / √((c<sub>t<sub>m</sub></sub> − c<sub>0</sub>)² + t<sub>m</sub>²)</p>
+<p><b>Cases and citations.</b> The cited cases are Supreme Court decisions linked to the Supreme Court Database, decided by 2005, so each has at least 20 full years of history. Citations are counted case to case: a citing case counts once however many of its opinions cite the case, and citations within one case are dropped. Only appellate citing courts count: the Supreme Court, the federal circuits, and state high and intermediate courts. A case needs at least 50 such citations, and at least 10 in its peak year.</p>
+<p><b>Growth correction.</b> Courts cite far more now than a century ago, so a raw curve makes almost every old case look as if it woke up recently. Each year’s count is divided by all appellate citations to Supreme Court cases that year. The curve is then rescaled to keep the case’s own total, so the correction changes its shape, not its size.</p>
+</div>
+<div>
+<p><b>A real sleep.</b> B alone also rewards a case cited steadily for decades with one low year just before a small bump: the low year sits far below the reference line and, divided by a count near one, adds a lot to B. So a case is ranked only if it actually slept: over the years before its awakening it must average no more than 30% of its peak citations. <span id="mSleep"></span> The top 25 are the same with or without this test; it removes look-alikes further down, such as <i>Oklahoma Tax Commission v. Jefferson Lines</i> (1995), which averaged 52% of its peak while “asleep”, and <i>Marron v. United States</i> (1927), heavily cited in its first years, which averaged 31% before its 1959 awakening.</p>
+<p><b>One court is not a revival.</b> If a single court (other than the Supreme Court or the Federal Circuit, which are national) makes more than half of a case’s peak year, the case is re-scored without that court. If it then falls below the thresholds, it is flagged and left out. This removes local boilerplate, such as one state court citing a case 81 times in 2025, and possible citation-matching errors. <span id="mFlag"></span></p>
+<p><b>Hand-checked artifact.</b> <i>United States v. Detroit Timber &amp; Lumber Co.</i> (1906) would rank first. It is cited in the Reporter’s note at the head of every Supreme Court slip opinion (“The syllabus constitutes no part of the opinion…”), and CourtListener’s text includes that note in recent years. It is flagged and left out.</p>
+<p><b>What B cannot see.</b> B measures the climb to a case’s highest year. A second life smaller than the first does not count. The nondelegation cases of 1928–35 (<i>J. W. Hampton</i>, <i>Panama Refining</i>, <i>Schechter Poultry</i>) are back in argument, but none has been cited more since than in the years after it was decided, so each scores near zero. The newest revivals (for example after <i>Bruen</i>, 2022) are still climbing, so their B will grow. Citation coverage in CourtListener varies by court and era, and the citation links are machine-made.</p>
+<p><b>The notes are interpretation.</b> The ranking, curves and co-citation counts are computed. The note on why each case woke is the author’s reading of the cases around its awakening, not a computed finding.</p>
+</div>
+</div>
+<footer class="rule" style="margin-top:28px;padding-top:16px">
+<p>Data: <a href="https://www.courtlistener.com/">CourtListener</a> bulk data from Free Law Project (snapshot 2026-09-30): opinions, opinion clusters, dockets, citations and the citation map. Supreme Court case links from the <a href="http://scdb.wustl.edu/">Supreme Court Database</a> as carried in CourtListener. Method: J. Ke, E. Ferrara, F. Radicchi and A. Flammini, “Defining and identifying Sleeping Beauties in science,” <i>PNAS</i> 112(24):7426–7431 (2015). This page reports citation patterns, not what any case holds, and is not legal advice.</p>
+<p>Data snapshot 30 September 2026; page last updated 4 December 2026. Found a misdated case, a wrong citation link or another error? <a href="https://github.com/LordWilll/sleeping-beauties/issues">Report it on GitHub</a>.</p>
+</footer>
+</div></section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+// Embed mode: when a host page (the WordPress snippet) answers our hello, report this page's height so the
+// frame can grow to fit, and ask the host to scroll (a cross-origin frame cannot scroll its parent itself).
+// Framed without such a host (e.g. an artifact viewer), the page behaves as a normal standalone page.
+let EMBED = false;
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+function goTo(el) {
+  if (!el) return;
+  if (EMBED) parent.postMessage({wnaScroll: Math.round(el.getBoundingClientRect().top + scrollY)}, '*');
+  else el.scrollIntoView({behavior: smooth()});
+}
+if (window.parent !== window) {
+  addEventListener('message', e => {
+    if (e.source !== parent || !e.data || !e.data.wnaHost || EMBED) return;
+    EMBED = true;
+    document.documentElement.classList.add('embed');
+    let last = 0;
+    const send = () => { const h = Math.ceil(document.documentElement.scrollHeight); if (h !== last) { last = h; parent.postMessage({wnaHeight: h}, '*'); } };
+    // several triggers: a resize observer alone can miss growth while the frame is not being painted
+    let queued = false;
+    const soon = () => { if (!queued) { queued = true; setTimeout(() => { queued = false; send(); }, 60); } };
+    new ResizeObserver(soon).observe(document.body);
+    new MutationObserver(soon).observe(document.body, {childList: true, subtree: true, attributes: true});
+    addEventListener('load', send); addEventListener('resize', soon);
+    if (document.fonts) document.fonts.ready.then(send);
+    send();
+  });
+  const hello = () => parent.postMessage({wnaHello: 1}, '*');
+  hello(); addEventListener('load', hello);
+  document.querySelector('nav').addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (EMBED && a) { e.preventDefault(); goTo(document.getElementById(a.getAttribute('href').slice(1))); }
+  });
+}
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-US');
+const ORD = ['', 'First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh'];
+const STATES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'D.C.',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',PR:'Puerto Rico',GU:'Guam',VI:'Virgin Islands'};
+function jurName(j) {
+  if (!j) return '–';
+  if (j === 'SCOTUS') return 'the Supreme Court';
+  if (j === 'CADC') return 'the D.C. Circuit';
+  if (j === 'CAFC') return 'the Federal Circuit';
+  const m = /^CA(\d+)$/.exec(j); if (m) return 'the ' + ORD[+m[1]] + ' Circuit';
+  return (STATES[j] || j) + ' courts';
+}
+let S, C, F = {}, mode = 'adj', xmode = 'adj', cur = null;
+
+// growth-corrected curve: each year divided by that year's appellate citations to SCOTUS cases, rescaled to the case's own total
+function corrected(c, start) {
+  const a = c.map((v, i) => v * (F[start + i] || 0));
+  const s = a.reduce((x, y) => x + y, 0), t = c.reduce((x, y) => x + y, 0);
+  return s ? a.map(v => v * t / s) : a;
+}
+function shape(k) {
+  const scored = k.cs || k.c;
+  return {raw: k.c, kept: scored, adj: corrected(scored, k.year)};
+}
+
+let hatchN = 0;
+function drawCurve(k, opt = {}) {
+  const W = opt.w || 720, H = opt.h || 300, mini = !!opt.mini, which = opt.mode || 'adj';
+  const m = mini ? {l: 2, r: 2, t: 6, b: 4} : {l: 44, r: 14, t: 26, b: 30};
+  const sh = shape(k), n = k.c.length, y0 = k.year, y1 = y0 + n - 1;
+  const aw = which === 'raw' ? (k.awRaw ?? k.aw) : (k.aw ?? k.awRaw);
+  const scoredCurve = which === 'raw' ? sh.kept : sh.adj;
+  let tm = 0; scoredCurve.forEach((v, i) => { if (v > scoredCurve[tm]) tm = i; });
+  const ymax = Math.max(...sh.raw, ...sh.adj) * 1.08 || 1;
+  const X = i => m.l + (W - m.l - m.r) * (i + .5) / n, bw = Math.max(.6, (W - m.l - m.r) / n - (n < 80 ? 1 : 0));
+  const Y = v => H - m.b - (H - m.t - m.b) * v / ymax;
+  const id = 'h' + (++hatchN);
+  let s = `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(k.name)}: citations per year ${y0} to ${y1}; awakening ${aw}">`;
+  s += `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#ecebe8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#c4c3bf" stroke-width="2"/></pattern></defs>`;
+  if (!mini) {
+    const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500].find(st => ymax / st <= 5) || 1000;
+    for (let v = 0; v <= ymax; v += step) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+    const ys = n > 100 ? 25 : n > 50 ? 10 : 5;
+    for (let yr = Math.ceil(y0 / ys) * ys; yr <= y1; yr += ys) s += `<text x="${X(yr - y0)}" y="${H - 10}" text-anchor="middle">${yr}</text>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const r = sh.raw[i], kp = sh.kept[i];
+    if (r > kp) s += `<rect class="bar" style="fill:url(#${id})" x="${X(i) - bw / 2}" y="${Y(r)}" width="${bw}" height="${Y(kp) - Y(r)}"/>`;
+    if (kp > 0) s += `<rect class="bar" x="${X(i) - bw / 2}" y="${Y(kp)}" width="${bw}" height="${Y(0) - Y(kp)}"/>`;
+  }
+  s += `<polyline class="adj" points="${sh.adj.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')}"/>`;
+  if (!mini && tm > 0) s += `<line class="ref" x1="${X(0)}" y1="${Y(scoredCurve[0])}" x2="${X(tm)}" y2="${Y(scoredCurve[tm])}"/>`;
+  const ai = aw - y0;
+  s += `<line class="aw" x1="${X(ai)}" x2="${X(ai)}" y1="${m.t - (mini ? 4 : 10)}" y2="${H - m.b}"/>`;
+  if (!mini) {
+    s += `<text class="awl" x="${X(ai) + (ai > n * .7 ? -6 : 6)}" y="${m.t - 2}" text-anchor="${ai > n * .7 ? 'end' : 'start'}">woke ${aw}</text>`;
+    s += `<circle class="pk" cx="${X(tm)}" cy="${Y(scoredCurve[tm])}" r="3.5"/>`;
+    s += `<line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+    const hw = (W - m.l - m.r) / n;
+    for (let i = 0; i < n; i++) s += `<rect class="hov" x="${m.l + hw * i}" y="${m.t}" width="${hw}" height="${H - m.t - m.b}"><title>${y0 + i}: ${sh.raw[i]} citation${sh.raw[i] === 1 ? '' : 's'}${sh.kept[i] < sh.raw[i] ? ` (${sh.kept[i]} scored)` : ''}; corrected ${sh.adj[i].toFixed(1)}</title></rect>`;
+  } else {
+    s += `<line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  }
+  return s + '</svg>';
+}
+
+function caseCite(k) { return [k.cite, k.year].filter(Boolean).join(' · '); }
+function removedNote(k) {
+  if (!k.removed) return '';
+  const nm = (S.courts && S.courts[k.removed]) || k.removed;
+  return `Scored without ${nm}, which made most of the peak year (hatched).`;
+}
+function awList(id, n = 4) {
+  const a = (S.awakeners[id] || []).slice(0, n);
+  if (!a.length) return '';
+  return '<p class="small mute" style="margin:12px 0 0">Most co-cited cases near the awakening (later appellate cases citing both)</p><ul class="aw-list">'
+    + a.map(x => `<li><span><i>${esc(x.name || x.cite)}</i>${x.name && x.cite ? ' <span class="cite">' + esc(x.cite) + '</span>' : ''} <span class="small mute">${x.year}, ${esc(S.courts[x.court] || x.court)}</span></span><span class="num">${fmt(x.co)}</span></li>`).join('') + '</ul>';
+}
+function interp(id) {
+  const n = S.notes[id]; if (!n) return '';
+  const src = (n.sources || []).length ? '<ol class="src">' + n.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('') + '</ol>' : '';
+  return `<div class="interp"><span class="tag">Author’s interpretation</span><p><b>${esc(n.title)}.</b> ${esc(n.note).replace(/\n/g, '<br>')}</p><p class="ev">${esc(n.evidence)}</p>${src ? '<p class="ev" style="margin:0">Outside sources for the enforcement context (not from the citation data):</p>' + src : ''}</div>`;
+}
+
+
+const READ = [
+  ['1923-051', 'adj', 'good', 'Fits well', 'A deep, long silence',
+   'For about six decades, courts cited <i>Rooker</i> a few times a year. Before its awakening it averaged 5% of its peak. Then <i>D.C. Court of Appeals v. Feldman</i> (1983) restated it, and courts named the “Rooker-Feldman doctrine”, and citations climbed steeply. Almost every early year was nearly silent, so the weighting and the image agree.'],
+  ['1889-145', 'adj', 'good', 'Fits well, helped by length', 'Length counts',
+   'Courts cited <i>Hans</i> only rarely for 91 years, until the modern Court built state sovereign immunity on it. Each quiet year adds to B, so a long sleep outscores a short one of the same depth. Old cases have more years in which to sleep, which is why the table also ranks each case within its era.'],
+  ['1895-271', 'adj', 'part', 'Fits the shape, not the meaning', 'Awake is not the same as revived',
+   'The curve rose from 1946 to a peak in 1955, as courts dismantled segregation around <i>Brown</i>. They cited <i>Plessy</i> to reject it. A citation count cannot tell following a case from overruling it, so “woke” means only that courts were citing the case again.'],
+  ['1982-124', 'adj', 'part', 'Strains the image', 'A rhythm, not a sleep',
+   'Courts cite <i>Karcher</i> when new congressional maps are challenged after each census: about 13 citations in 2002, 12 in 2012 and 15 in 2022. The quiet years between the cycles carry heavy weight, and 2022 was slightly the busiest year, so B reads the whole pattern as one long sleep. “Woke 2017” is just the quietest year before the latest cycle. The case is better described as consulted on schedule.'],
+  ['1938-068', 'adj', 'part', 'Unfinished', 'Still waking',
+   'Citations to <i>Miller</i> climbed after <i>Bruen</i> (2022), and its peak is 2025, the last year of data. The curve has not turned down, so its peak and its B will change. The hatched bars are a one-court burst from the Seventh Circuit in 2023, which was left out of the score.'],
+  ['1927-023', 'adj', 'part', 'Not ranked: early fame', 'Famous, forgotten, rediscovered',
+   'Courts cited <i>Marron</i> heavily for its first five years. It was then quiet from the mid-1930s until about 1960, and cited again in the 1960s. Its busy early years count for little in B, so they barely lower its score of 91. The sleep check asks whether the years before the awakening were quiet: they averaged 31% of the peak, just over the 30% limit. This is a judgment call, and the page shows the case rather than hiding it.'],
+  ['1994-038', 'adj', 'poor', 'Not ranked: never slept', 'One quiet year inflated the score',
+   'Courts have cited <i>Jefferson Lines</i> steadily since 1995. One low year (2020) came just before a modest peak in 2023. The weighting turned that single quiet year into a large share of a B of 53. The image does not fit at all: before its so-called awakening the case averaged 52% of its peak, so the sleep check removes it.'],
+  ['1934-073', 'adj', 'poor', 'Invisible to B', 'A second life B cannot see',
+   'The nondelegation cases are back in argument, but courts have never again cited <i>Panama Refining</i> as often as in 1935, the year it was decided. B measures only the climb to the single busiest year, so it scores 0. A revival that stays below the case’s first fame does not register.'],
+  ['1803-005', 'raw', 'poor', 'Without the growth correction', 'Asleep only because courts were few',
+   'On raw counts, <i>Marbury</i> ranks third and seems to sleep until 1966. The early republic simply produced few opinions. Once each year is measured against the courts’ total output, <i>Marbury</i>’s busiest year becomes 1805, when a single court cited it once and almost no one else cited anything. A peak resting on one citation fails the 10-citation floor, so <i>Marbury</i> is ranked only on the raw curve. The correction is what keeps cases like this from crowding the top of the list.'],
+];
+function renderReading() {
+  $('#readExamples').innerHTML = READ.map(([id, m, cls, fit, head, txt]) => { const k = C[id]; if (!k) return '';
+    const B = m === 'raw' ? k.Braw : k.B, aw = m === 'raw' ? k.awRaw : k.aw, rk = m === 'raw' ? k.rankRaw : k.rank;
+    return `<article class="ex"><span class="fit ${cls}">${fit}</span><h3><a href="#c-${esc(id)}" data-open="${esc(id)}">${esc(k.name)}</a></h3>
+      <span class="cite">${esc(caseCite(k))} · B ${B == null ? '–' : fmt(Math.round(B))} · ${rk ? (m === 'raw' ? 'raw rank #' : 'rank #') + fmt(rk) : 'not ranked'}${aw && aw !== k.year ? ' · woke ' + aw : ' · never slept'}</span>
+      ${drawCurve(k, {w: 420, h: 190, mode: m})}<p><b>${head}.</b> ${txt}</p></article>`; }).join('');
+}
+
+function renderEssay() {
+  $('#essayList').innerHTML = S.top.slice(0, 10).map(id => { const k = C[id];
+    return `<article class="entry" id="e-${esc(id)}"><div><span class="rk">No. ${k.rank} · B ${fmt(Math.round(k.B))}</span>
+      <h3><a href="#c-${esc(id)}" data-open="${esc(id)}">${esc(k.name)}</a></h3><span class="cite">${esc(caseCite(k))}</span>
+      <div class="stats"><span>slept <b>${k.sleep}</b> years</span><span>woke <b>${k.aw}</b></span><span>peak <b>${k.peak}</b></span><span><b>${fmt(k.total)}</b> appellate citations</span></div>
+      ${drawCurve(k, {w: 640, h: 250})}<p class="small mute">${esc(removedNote(k))}</p></div>
+      <div>${interp(id)}${awList(id)}</div></article>`; }).join('');
+}
+
+function renderMinis() {
+  const ids = mode === 'raw' ? S.topRaw : S.top;
+  $('#minis').innerHTML = ids.map(id => { const k = C[id]; const r = mode === 'raw' ? k.rankRaw : k.rank; const aw = mode === 'raw' ? k.awRaw : k.aw;
+    return `<button class="mini" type="button" data-open="${esc(id)}"><span class="r">${r}</span> <span class="nm">${esc(k.name)}</span>
+      ${drawCurve(k, {w: 220, h: 70, mini: true, mode})}
+      <span class="meta">${k.year} · woke ${aw} · ${fmt(k.total)} cites</span></button>`; }).join('');
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+}
+
+function renderCase(id, push) {
+  const k = C[id]; if (!k) return; cur = id;
+  $('#xName').textContent = k.name;
+  $('#xCite').textContent = caseCite(k);
+  $('#xBadge').innerHTML = k.pool === 'raw only' ? '<span class="badge">raw ranking only</span>' : k.flag ? '<span class="badge red">flagged</span>'
+    : !k.slept ? '<span class="badge">no real sleep</span>' : k.rank <= 25 ? `<span class="badge red">top 25</span>` : '';
+  $('#xChart').innerHTML = drawCurve(k, {w: 760, h: 320, mode: xmode});
+  const raw = xmode === 'raw';
+  const nosleep = k.pool !== 'raw only' && !k.flag && !k.slept
+    ? (k.depth == null ? 'Not ranked: no real sleep. Its awakening falls in its first year, so there are no sleeping years at all.'
+      : `Not ranked: no real sleep. In the years before its “awakening” it averaged ${Math.round(100 * k.depth)}% of its peak; a case must average 30% or less to count as asleep.`) : '';
+  $('#xNote').textContent = [removedNote(k), k.pool === 'raw only' ? 'Not in the corrected ranking: once corrected for growth, its peak falls in a year with fewer than 10 citations.' : '', nosleep, k.flag ? 'Flagged: ' + k.flag + '.' : ''].filter(Boolean).join(' ');
+  const rk = raw ? k.rankRaw : k.rank;
+  $('#xKv').innerHTML = [
+    [rk ? '#' + fmt(rk) : '–', raw ? 'raw rank' : 'rank, corrected'],
+    [(raw ? k.Braw : k.B) == null ? '–' : fmt(Math.round(raw ? k.Braw : k.B)), 'beauty coefficient B'],
+    [(raw ? k.awRaw : k.aw) ?? '–', 'awakening year'],
+    [(raw ? k.sleepRaw : k.sleep) ?? '–', 'years asleep'],
+    [(raw ? k.peakRaw : k.peak) ?? '–', raw ? 'peak year (raw)' : 'peak year (corrected)'],
+    [fmt(k.total), 'appellate citations to 2025'],
+    [k.rankCohort ? '#' + k.rankCohort : '–', 'rank in era ' + k.cohort],
+    [(raw ? k.depthRaw : k.depth) == null ? '–' : Math.round(100 * (raw ? k.depthRaw : k.depth)) + '%', 'average while asleep, as a share of the peak (limit 30%)'],
+    [k.jurShare != null ? Math.round(100 * k.jurShare) + '%' : '–', 'of citations since waking from ' + jurName(k.jur)],
+  ].map(([b, l]) => `<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#xInterp').innerHTML = interp(id) + (S.awakeners[id] ? awList(id, 5) : '');
+  $('#xPick').value = [...$('#xPick').options].some(o => o.value === id) ? id : '';
+  if (push && location.hash !== '#c-' + id) history.replaceState(null, '', '#c-' + id);
+}
+
+let at = {k: 'rank', dir: 1, all: false};
+function renderTable() {
+  const q = $('#aq').value.trim().toLowerCase(), coh = $('#acoh').value, raw = $('#arank').value === 'raw', fl = $('#aflag').checked;
+  const R = k => raw ? k.rankRaw : k.rank;
+  const val = (k, key) => key === 'name' ? k.name.toLowerCase() : key === 'rank' ? R(k) : key === 'B' ? (raw ? k.Braw : k.B)
+    : key === 'aw' ? (raw ? k.awRaw : k.aw) : key === 'sleep' ? (raw ? k.sleepRaw : k.sleep) : key === 'peak' ? (raw ? k.peakRaw : k.peak) : k[key];
+  const rows = Object.values(C).filter(k => (fl || R(k) != null) && (!coh || k.cohort === coh)
+      && (!q || (k.name + ' ' + k.cite + ' ' + k.year).toLowerCase().includes(q)))
+    .sort((a, b) => { const x = val(a, at.k), y = val(b, at.k);
+      if (x == null || y == null) return (x == null) - (y == null);
+      return (x < y ? -1 : x > y ? 1 : 0) * at.dir || (R(a) ?? 1e9) - (R(b) ?? 1e9); });
+  const show = at.all ? rows : rows.slice(0, 25);
+  $('#aCount').textContent = `${fmt(rows.length)} cases` + (rows.length > show.length ? `, first ${show.length} shown` : '');
+  $('#at tbody').innerHTML = show.map(k => { const aw = raw ? k.awRaw : k.aw, B = raw ? k.Braw : k.B;
+    const why = R(k) != null ? '' : (raw ? k.flagRaw : k.flag) ? ' · flagged'
+      : raw ? (k.sleptRaw === false ? ' · no real sleep' : ' · corrected only')
+      : k.pool === 'raw only' ? ' · raw ranking only' : ' · no real sleep';
+    return `<tr data-id="${esc(k.id)}" class="${R(k) == null ? 'flag' : ''}"><td class="r">${R(k) ?? '–'}</td><td><span class="nm">${esc(k.name)}</span><br><span class="small mute">${esc(k.cite)}${why}</span></td>`
+    + `<td class="r">${k.year}</td><td class="r">${B == null ? '–' : fmt(Math.round(B))}</td><td class="r">${aw ?? '–'}</td><td class="r">${(raw ? k.sleepRaw : k.sleep) ?? '–'}</td>`
+    + `<td class="r hide-s">${(raw ? k.peakRaw : k.peak) ?? '–'}</td><td class="r hide-s">${fmt(k.total)}</td><td class="r hide-s">${raw ? '–' : k.rankCohort ?? '–'}</td></tr>`; }).join('');
+  for (const th of document.querySelectorAll('#at th')) { const key = th.querySelector('button').dataset.k;
+    if (key === at.k) th.setAttribute('aria-sort', at.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); }
+  $('#aMore').hidden = rows.length <= 25;
+  $('#aMore').textContent = at.all ? 'Show first 25' : `Show all ${fmt(rows.length)}`;
+}
+
+function renderChecks() {
+  $('#sens tbody').innerHTML = S.sensitivity.map(r => `<tr><td>${esc(r.label.replace(/>=/g, '≥'))}</td><td class="r">${fmt(r.pool)}</td>`
+    + `<td class="r ${r.top25_overlap >= 20 ? 'ok' : 'weak'}">${r.top25_overlap}</td><td class="r">${r.top10_overlap}</td><td class="r">${r.spearman_B.toFixed(2)}</td></tr>`).join('');
+  const cv = S.coverage, W = 560, H = 220, m = {l: 52, r: 10, t: 10, b: 26};
+  const lo = 1, mx = Math.max(...cv.appellate, ...cv.district);
+  const X = y => m.l + (W - m.l - m.r) * (y - cv.year[0]) / (cv.year.at(-1) - cv.year[0]);
+  const Y = v => H - m.b - (H - m.t - m.b) * Math.log10(Math.max(v, lo)) / Math.log10(mx);
+  const line = (arr, col) => `<polyline fill="none" stroke="${col}" stroke-width="2" points="${cv.year.map((y, i) => arr[i] > 0 ? X(y).toFixed(1) + ',' + Y(arr[i]).toFixed(1) : null).filter(Boolean).join(' ')}"/>`;
+  let s = `<svg class="curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Citations to Supreme Court cases per year, appellate and district courts, log scale">`;
+  for (const v of [10, 100, 1000, 10000, 100000]) if (v <= mx) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v >= 1000 ? v / 1000 + 'k' : v}</text>`;
+  for (let y = 1800; y <= 2025; y += 25) s += `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`;
+  s += `<rect x="${X(2026)}" y="${m.t}" width="${X(2026.75) - X(2026) + 2}" height="${H - m.t - m.b}" fill="var(--wash)"/>`;
+  s += line(cv.appellate, 'var(--ink)') + line(cv.district, 'var(--red)');
+  $('#covChart').innerHTML = s + '</svg>';
+  $('#mSleep').textContent = `Of the ${fmt(S.counts.passFilters)} cases that pass the citation filters, ${fmt(S.counts.scored)} pass this test and are ranked, ${fmt(S.counts.beauties)} of them with B above zero.`;
+  $('#mFlag').textContent = `${fmt(S.counts.rescored)} cases were re-scored this way; ${fmt(S.counts.flagged)} were flagged.`;
+}
+
+function renderStatic() {
+  $('#fScored').textContent = fmt(S.counts.scored);
+  $('#fScoredL').textContent = `Supreme Court cases that slept, ranked by B (of ${fmt(S.counts.passFilters)} scored)`;
+  $('#fCites').textContent = (S.counts.appellateCitations / 1e6).toFixed(1) + 'M';
+  const longest = S.top.map(id => C[id]).sort((a, b) => b.sleep - a.sleep)[0];
+  $('#fSleep').textContent = longest.sleep + ' yrs';
+  $('#fSleepL').innerHTML = `longest sleep in the top 25: <i>${esc(longest.name)}</i>`;
+  $('#xTotal').textContent = $('#xTotal2').textContent = fmt(S.counts.pool);
+  // drop-down: only corrected-ranking cases with B above 50, grouped by B
+  const strong = Object.values(C).filter(k => k.rank != null && k.B > 50).sort((a, b) => b.B - a.B);
+  $('#xDrop').textContent = fmt(strong.length);
+  const groups = [['B over 200', k => k.B > 200], ['B 100 to 200', k => k.B > 100 && k.B <= 200], ['B 50 to 100', k => k.B <= 100]];
+  $('#xPick').insertAdjacentHTML('beforeend', groups.map(([lab, f]) => { const g = strong.filter(f);
+    return `<optgroup label="${lab} (${g.length})">` + g.map(k => `<option value="${esc(k.id)}">${esc(k.name)} (${esc(k.cite || k.year)}) · B ${fmt(Math.round(k.B))}</option>`).join('') + '</optgroup>'; }).join(''));
+  renderReading(); renderEssay(); renderMinis(); renderTable(); renderChecks();
+}
+
+function openCase(id) { if (C[id]) { renderCase(id, true); goTo(document.getElementById('explore')); } }
+function fromHash() { const h = location.hash.slice(1); return h.startsWith('c-') && C && C[h.slice(2)] ? h.slice(2) : null; }
+
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { e.preventDefault(); openCase(o.dataset.open); return; }
+  const tr = e.target.closest('#at tr[data-id]'); if (tr) { openCase(tr.dataset.id); return; }
+  const mb = e.target.closest('[data-mode]'); if (mb) { mode = mb.dataset.mode; renderMinis(); return; }
+  const xb = e.target.closest('[data-xmode]'); if (xb) { xmode = xb.dataset.xmode; for (const b of document.querySelectorAll('[data-xmode]')) b.setAttribute('aria-pressed', b === xb); if (cur) renderCase(cur, false); }
+});
+$('#at thead').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
+  at.dir = at.k === k ? -at.dir : (k === 'name' || k === 'rank' || k === 'rankCohort' ? 1 : -1); at.k = k; renderTable(); });
+for (const el of ['#aq', '#acoh', '#arank', '#aflag']) $(el).addEventListener('input', () => renderTable());
+$('#aMore').addEventListener('click', () => { at.all = !at.all; renderTable(); });
+// search covers every case; matches are listed as buttons (strongest-ranked first)
+function searchHits(v) {
+  const toks = v.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return [];
+  const R = k => k.rank ?? 1e5 + (k.rankRaw ?? 1e5);
+  return Object.values(C).filter(k => { const h = (k.name + ' ' + k.cite + ' ' + k.year).toLowerCase(); return toks.every(t => h.includes(t)); })
+    .sort((a, b) => R(a) - R(b));
+}
+let qTimer;
+function renderHits() {
+  const v = $('#q').value.trim();
+  if (!v) { $('#qHits').innerHTML = ''; return; }
+  const h = searchHits(v), show = h.slice(0, 8);
+  $('#qHits').innerHTML = `<span class="small mute" id="qHitsNote">${h.length ? fmt(h.length) + ' match' + (h.length === 1 ? '' : 'es') + (h.length > show.length ? ', top ' + show.length + ' shown' : '') : 'No case matches'}</span>`
+    + show.map(k => `<button type="button" class="hit" data-pick="${esc(k.id)}"><i>${esc(k.name)}</i><span>${esc(k.cite || '')} ${k.year}</span></button>`).join('');
+}
+$('#q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderHits, 120); });
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { const h = searchHits($('#q').value.trim()); if (h.length) renderCase(h[0].id, true); } });
+$('#qHits').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) renderCase(b.dataset.pick, true); });
+$('#xPick').addEventListener('change', e => { if (e.target.value) renderCase(e.target.value, true); });
+addEventListener('hashchange', () => { const id = fromHash(); if (id && id !== cur) renderCase(id, false); });
+
+Promise.all([fetch('data/summary.json').then(r => r.json()), fetch('data/cases.json').then(r => r.json())])
+  .then(([s, c]) => { S = s; C = c; F = Object.fromEntries(Object.entries(s.factor).map(([y, f]) => [+y, f])); renderStatic(); renderCase(fromHash() || S.top[0], false); })
+  .catch(err => { $('#essayList').innerHTML = `<p class="loading">The data could not be loaded: ${esc(err.message)}</p>`; });
+}
+</script>
+</body>
+</html>
